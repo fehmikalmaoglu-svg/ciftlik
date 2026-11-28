@@ -1,4 +1,4 @@
-# Çiftliğim 3D — Oyun Mantığı (v0.24.0)
+# Çiftliğim 3D — Oyun Mantığı (v0.25.0)
 
 > Bu belge oyunun **şu anki** halini anlatır. İstediğin yeri değiştir, sil, ekle.
 > Her bölümün altında **✏️ Notların** alanı var; fikirlerini oraya yazıp bana geri ver.
@@ -25,16 +25,16 @@ Rahat (cozy) bir çiftlik oyunu. Oyuncu teyzesinden kalan mirasla (500 altın, �
 | Alan | Açıklama |
 |---|---|
 | **Çiftlik** | Hazır çiftlik yok (v0.22). Oyuncu 8×8 m'lik parselleri istediği yerde satın alır: eski çiftlik yerinde (kasabanın kuzeyindeki açıklık) ya da başlangıç bölgesinin dışında, herhangi bir biyomda. Çit, kapı ve tabelayı oyuncu kendisi kurar; arazinin sınırı ince bir çizgi ve köşe kazıklarıyla görünür. |
-| **Kasaba Pazarı** | Çiftlik kapısından çıkan toprak yolun hemen güneyinde. Çeşmeli bir meydan, 4 tezgâh ve 4 köylü (Fırıncı Zeynep, Balıkçı Rıza, Çiçekçi Leyla, Muhtar Hasan). |
+| **Kasaba Pazarı** | Çiftlik kapısından çıkan toprak yolun hemen güneyinde. Çeşmeli bir meydan, 4 tezgâh ve 4 köylü (Fırıncı Zeynep, Balıkçı Rıza, Çiçekçi Leyla, Muhtar Hasan). Olta ve yem Balıkçı Rıza'nın tezgâhında (🎣 Olta · Yem). Çiftlik kapısından taş döşeli yol gelir. |
 | **Yeşilköy** | Pazarın güneyinde. Ana yol, iki cadde ve iki yan yol üzerinde 18 ev; uçlarda ahırlar ve silolar; ortada büyük ağaçlı meydan. |
-| **Göl** | Çiftliğin doğusunda. Kıyısında balıkçı tezgâhı ve kano var. |
+| **Göl** | Çiftliğin doğusunda. Kıyısında ahşap iskele ve kano var. |
 | **Kamp alanı** | Batıda: çadır, kamp ateşi, kütükler. |
-| **Yel değirmeni** | Kuzeydoğuda. Tahıl buradan una dönüşür. |
+| **Yel değirmeni** | Hazır değil: 🏗️ Yapı menüsünden kurulur (seviye 2, 300 🪙, 3×3). Tahıl burada una dönüşür. |
 | **Doğa** | Başlangıç bölgesinin çevresi ılıman çayır; uzaklaştıkça biyomlar başlar. |
 
 - **Sonsuz dünya (v0.21):** Sınır yok, görünmez duvar yok. Dünya oyuncunun çevresinde 50×50 m'lik karolar halinde yüklenir. Yakın karolarda gerçek modeller var, uzakta ucuz biçimler. Ağır hesap arka plan iş parçacığında yapılır.
 - **Tohum:** Her yeni kariyer kendi dünya tohumunu alır ve kayda yazılır. Eski kariyerler 1 numaralı dünyayı kullanır. Ağ oyununda misafir, ev sahibinin dünyasını görür.
-- **Başlangıç bölgesi (±100 m):** Eski çiftlik yeri, pazar, Yeşilköy, göl, kamp ve değirmen burada. Kenarda sonsuz araziye dikişsiz karışır. Çevresindeki ~250 m hep ılıman çayırdır.
+- **Başlangıç bölgesi (±100 m):** Eski çiftlik yeri, pazar, Yeşilköy, göl ve kamp burada. Kenarda sonsuz araziye dikişsiz karışır. Çevresindeki ~250 m hep ılıman çayırdır.
 - **6 biyom**, yumuşak geçişlerle:
   - **Ilıman çayırlar:** hafif tepeler, meşe ve huş, çalı, çiçek.
   - **Orman kıyısı:** sık huş, meşe ve çam; eğrelti, mantar, kütük.

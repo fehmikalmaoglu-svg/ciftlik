@@ -146,14 +146,14 @@ const HELP_PAGES := [
 		["1 – 9 · 0 · -", "Aleti doğrudan seç: El, Çapa, Tohum, Sula, Ağaç, Hayvan, Dekor, Bahçe, Kaldır; 0 Yapı, - Taşı."],
 		["🚚 · 🗑️", "Taşı: nesneye tıkla, sonra yeni yerine tıkla; seçiliyken kendisine tıkla ya da T ile döndür (Esc vazgeçer). Her nesnenin (bina, fener, çit, ağaç, hayvan…) üstünde basılı tut: Döndür / Taşı / Kaldır menüsü; ambar, ev, ağaç, hayvan, çit… hepsi taşınır, bedava. Kaldır: nesneyi siler, yarı fiyatı geri gelir."],
 		["B · J · Esc", "B ambarı, J görev panelini açar; Esc iş kuyruğunu ve pencereleri kapatır."],
-		["🎣", "Balık tutma: gölün batı kıyısındaki 🎣 Balıkçı tezgâhından olta ve yem al. Göle tıkla; ❗ çıkınca tıkla (ya da Boşluk), mini oyunda basılı tutarak yeşil alanı balığın üstünde tut. 6 tür var, yayın balığı geceleri çıkar; tezgâhta balık defterin durur."],
+		["🎣", "Balık tutma: Kasaba Pazarı'nda Balıkçı Rıza'nın tezgâhından (🎣 Olta · Yem) olta ve yem al. Göle tıkla; ❗ çıkınca tıkla (ya da Boşluk), mini oyunda basılı tutarak yeşil alanı balığın üstünde tut. 6 tür var, yayın balığı geceleri çıkar; tezgâhta balık defterin durur."],
 		["♻️", "Oyun her açılışta ve oynarken 10 dakikada bir kariyerinin yedeğini alır (son 3 yedek). Kayıt bozulursa oyun kendiliğinden yedekten açar; Kariyerler menüsünden ♻️ Yedek ile en yeni yedeğe dönebilirsin."],
 		["Enter · 💬", "Online sohbet: Enter'a bas, yaz, Enter ile gönder. Mesaj sol altta ve karakterinin üstünde balon olarak görünür. Arkadaşının kurduğu şeylerde onun renginde küçük bayrak olur. 🤝 Ortak görevler 2 kat ödül verir; ikiniz de katkı vermelisiniz."],
 		["🤗", "Hayvanın üstünde basılı tut: Sev (günde bir, mutluluk artar) ve isim ver. Mutlu hayvan %25'e kadar hızlı üretir, üzgün olan yavaşlar. Yemlemek de mutlu eder. 🐮 Ahır: çevresindeki koyun, domuz ve ineklerin mutluluğu yavaş düşer."],
 		["🎪", "Mevsim etkinliği: ilkbaharda Çiçek Şenliği, yazın Balık Yarışması, sonbaharda Hasat Festivali, kışın Kardan Adam (pazarın çevresinde kar topla). Bronz, gümüş, altın derece ödülleri; altında kalıcı kupa dekoru."],
 		["🏘️", "Kasaba pazarı yolun güneyinde: 4 köylü var. Her sabah her biri bir şey ister; getirirsen altın ve ❤ dostluk. Günde bir hediye verebilirsin (çok sevdiği şey ❤ ×2). Her kalpte hediye, 5 kalpte kalıcı bir yetenek açılır."],
 		["🔥", "Fırın (Yapı, seviye 3, 2×2): un ile poğaça (+yumurta), balık ekmek (+balık) ve meyveli turta (+süt, meyve) pişir. Tıkla ya da Boşluk ile körükle, ısıyı yeşil bantta tut; çabuk pişirirsen +1 ürün."],
-		["🌬️", "Değirmen (çiftliğin kuzeydoğusu, seviye 2): 6 tahılı una çevirir. İbre yeşil bölgedeyken tıkla; 5 turun her isabeti 1 🥖 un, altın ortası fazladan XP."],
+		["🌬️", "Değirmen (🏗️ Yapı menüsünden kurulur, seviye 2): 6 tahılı una çevirir. İbre yeşil bölgedeyken tıkla; 5 turun her isabeti 1 🥖 un, altın ortası fazladan XP."],
 		["🏠", "Çiftlik evi her sabah kapına hediye altın bırakır (seviyenle artar)."],
 		["G · 😄", "Emote çubuğu: el salla, gül, kalp, alkış… Yakında arkadaşın varsa karakterin ona döner; online iki tarafta da görünür."],
 	]],
@@ -314,7 +314,6 @@ var fparts: Dictionary
 var cursor: MeshInstance3D
 var cursor_edge: MeshInstance3D
 var grid: MeshInstance3D
-var windmill: Node3D
 var clouds: Array = []
 var far_clouds: Array = []
 var world_seed := 1
@@ -425,7 +424,7 @@ const FISH_SHOP := [
 	["bait", "🪱 Solucan ×10", 30, 1, "Her atış bir yem. Göldeki her balık sever."],
 	["bait2", "✨ Parlak Yem ×5", 80, 3, "Nadir balıkları (alabalık, turna, yayın, altın sazan) 3 kat çeker."],
 ]
-const STALL := Vector3(23.4, 0, 0.6)   # gölün batı kıyısı
+const STALL := Vector3(-8.0 + 4.6 * 0.70711, 0, 31.0 + 4.6 * 0.70711)   # Kasaba Pazarı'nda Balıkçı Rıza'nın tezgâhı (olta, yem)
 ## Fırın tarifleri: girdi kaynakları → ürün (Data.RESOURCES'da).
 const RECIPES := [
 	{"id": "pogaca", "name": "Poğaça", "icon": "🥐", "need": {"flour": 2, "egg": 1}, "level": 3, "xp": 6},
@@ -510,7 +509,6 @@ var btn_land: Button
 var vill_nodes := {}     # id → Node3D
 var vill_open := ""      # açık köylü penceresi
 ## Değirmen: bir öğütme 6 tahıl alır, 5 vuruşun her isabeti 1 un verir.
-const MILL_POS := Vector3(25, 0, -12)
 const MILL_IN := 6
 const MILL_ROUNDS := 5
 const MILL_LEVEL := 2
@@ -699,13 +697,20 @@ func _land_changed(pc = null) -> void:
 			e.group.position.y = height_at(e.group.position.x, e.group.position.z)
 	_on_farm_resized()
 
+## Zemin örgüsü neye göre boyandı: dünya tohumu (kenar şeridi dış dünyaya bağlanır) + arazi.
+## Tohum yoktu: başka tohumlu kariyerde bölgenin kenarı yanlış dünyaya göre kalıyor, sırt ve su şeridi oluşuyordu.
 func _land_sig() -> String:
 	var a := []
 	for pc in land:
-		if _pc_home(pc):
+		if _pc_home(pc) or _pc_near_core(pc):
 			a.append(str(pc))
 	a.sort()
-	return ",".join(a)
+	return str(world_seed) + "|" + ",".join(a)
+
+## Parsel düzlüğünün geçişi başlangıç bölgesinin kenar şeridine (86–100 m) uzanıyor mu?
+func _pc_near_core(pc: Vector2i) -> bool:
+	var r := _parcel_rect(pc).grow(World.FLAT_BLEND + 4.0)
+	return r.intersects(Rect2(-World.CORE, -World.CORE, World.CORE * 2.0, World.CORE * 2.0)) and not Rect2(-86.0, -86.0, 172.0, 172.0).encloses(r)
 
 ## Çiftçinin doğduğu yer: arazi yoksa pazar yolunun başı, varsa ilk parselin ortası.
 func _home_pos() -> Vector3:
@@ -884,6 +889,7 @@ func _ready() -> void:
 	_build_outskirts()
 	_build_stall()
 	_build_market()
+	_build_farm_road()
 	town_lamps = Town.build(self)
 	_town_marks()
 	_build_farm_frame()
@@ -1147,7 +1153,6 @@ func _build_ground_mesh() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
 	var c_sand := Color("#e3d28f")
-	var c_road := Color("#c8a26b")
 	var c_farm := Color("#76c24a")
 	var c_grass := Color("#69b443")
 	var c_hill := Color("#5fa83e")
@@ -1158,12 +1163,7 @@ func _build_ground_mesh() -> void:
 			var y := height_at(x, z)
 			hs[j * n + i] = y
 			var c: Color
-			var pd := Vector2(x - POND_X, z - POND_Z).length()
-			if pd < POND_R + 1.2:
-				c = c_sand
-			elif absf(x) < 1.3 and z > 12.4 and not in_farm(floori(x), floori(z)):
-				c = c_road
-			elif in_farm(floori(x), floori(z)):
+			if in_farm(floori(x), floori(z)):
 				c = c_farm
 			elif x >= WORLD_MIN - 0.4 and x <= WORLD_MAX + 1.4 and z >= WORLD_MIN - 0.4 and z <= WORLD_MAX + 1.4:
 				c = c_farm.lerp(c_grass, 0.6)
@@ -1181,8 +1181,33 @@ func _build_ground_mesh() -> void:
 				var ii: int = id % n
 				var jj: int = id / n
 				p.append(Vector3(-size / 2.0 + ii * size / seg, hs[id], -size / 2.0 + jj * size / seg))
-			_tri(st, p[0], p[1], p[2], cs[ids[0]])
-			_tri(st, p[1], p[3], p[2], cs[ids[3]])
+			var c0: Color = cs[ids[0]]
+			var c1: Color = cs[ids[3]]
+			var m0: Vector3 = (p[0] + p[1] + p[2]) / 3.0
+			var m1: Vector3 = (p[1] + p[3] + p[2]) / 3.0
+			if Vector2(m0.x - POND_X, m0.z - POND_Z).length() < POND_R - 0.4:   # göl tabanı: kum yalnızca suyun altında (üçgenler kıyıdan taşmasın)
+				c0 = c_sand
+			if Vector2(m1.x - POND_X, m1.z - POND_Z).length() < POND_R - 0.4:
+				c1 = c_sand
+			_tri(st, p[0], p[1], p[2], c0)
+			_tri(st, p[1], p[3], p[2], c1)
+	# kenar eteği: dış dünyanın karolarıyla buluşma çizgisinde yarık kalırsa gökyüzü değil çimen görünsün
+	for k in seg:
+		for e in 4:
+			var ia: int
+			var ib: int
+			match e:
+				0: ia = k; ib = k + 1                              # kuzey (z = -100)
+				1: ia = seg * n + k; ib = seg * n + k + 1          # güney
+				2: ia = k * n; ib = (k + 1) * n                    # batı
+				_: ia = k * n + seg; ib = (k + 1) * n + seg        # doğu
+			var a := Vector3(-size / 2.0 + (ia % n) * size / seg, hs[ia], -size / 2.0 + (ia / n) * size / seg)
+			var b := Vector3(-size / 2.0 + (ib % n) * size / seg, hs[ib], -size / 2.0 + (ib / n) * size / seg)
+			var da := a - Vector3(0, 6.0, 0)
+			var db := b - Vector3(0, 6.0, 0)
+			var cc: Color = cs[ia].darkened(0.08)
+			_tri(st, a, b, da, cc)
+			_tri(st, b, db, da, cc)
 	var m := st.commit()
 	if ground_mat == null:
 		var sh := Shader.new()
@@ -1281,20 +1306,13 @@ func _build_surroundings() -> void:
 		var z := (r.randf() - 0.5) * 70.0
 		if maxf(absf(x), absf(z)) < 21.0 or Vector2(x - POND_X, z - POND_Z).length() < POND_R + 1.0 or Vector2(x - MARKET.x, z - MARKET.z).length() < 10.0:
 			continue
-		var t := Models.tuft()
-		t.position = Vector3(x, height_at(x, z), z)
-		t.rotation.y = r.randf() * 6.0
-		add_child(t)
+		pass   # seyrek çim tutamları kaldırıldı (v0.25)
 	for i in 12:
 		var c := Models.cloud()
 		c.position = Vector3((r.randf() - 0.5) * 220.0, 42.0 + r.randf() * 8.0, (r.randf() - 0.5) * 140.0)
 		c.scale *= 0.8 + r.randf()
 		add_child(c)
 		clouds.append(c)
-	windmill = Models.building("windmill")
-	windmill.position = Vector3(25, height_at(25, -12) - 0.1, -12)
-	windmill.rotation.y = -0.9
-	add_child(windmill)
 
 ## Doğa modeli yerleştirir; küçük süsler gölge düşürmez.
 func _prop(parent: Node3D, file: String, sc: float, x: float, z: float, yaw: float, shadow := true) -> Node3D:
@@ -1372,11 +1390,6 @@ func _build_wild_ring() -> void:
 					_prop(wild_root, fl, r.randf_range(0.9, 1.3), x + r.randf_range(-0.6, 0.6), z + r.randf_range(-0.6, 0.6), r.randf() * TAU, false)
 			elif roll < 0.68:
 				_prop(wild_root, _pick_of(r, WILD_MUSH), r.randf_range(0.9, 1.3), x, z, r.randf() * TAU, false)
-			for k in r.randi_range(0, 2):
-				var gx := cx + r.randf_range(0.1, 1.9)
-				var gz := cz + r.randf_range(0.1, 1.9)
-				if float(dist.call(gx, gz)) > 1.2:
-					_prop(wild_root, _pick_of(r, WILD_GRASS), r.randf_range(1.0, 1.6), gx, gz, r.randf() * TAU, false)
 
 ## Çiftlik dışı: çiçek tarlaları, çalılar, kütükler, kamp alanı, kano.
 func _build_outskirts() -> void:
@@ -1413,7 +1426,7 @@ func _build_outskirts() -> void:
 				_prop(root, fl, r.randf_range(1.0, 1.5), x, z, r.randf() * TAU, false)
 	# çalı, kaya, kütük, mantar, uzun ot
 	var sets := [[WILD_BUSH, 150, 1.2, 2.0, true], [WILD_ROCK, 80, 1.0, 1.8, true], [WILD_WOOD, 36, 1.1, 1.5, true],
-		[WILD_MUSH, 50, 1.0, 1.4, false], [WILD_GRASS, 200, 1.0, 1.5, false], [BIG_TREES, 190, 1.6, 2.6, true]]
+		[WILD_MUSH, 50, 1.0, 1.4, false], [BIG_TREES, 190, 1.6, 2.6, true]]
 	for st in sets:
 		for i in st[1]:
 			var x := r.randf_range(-92, 92)
@@ -1431,8 +1444,11 @@ func _build_outskirts() -> void:
 	_prop(root, "log_stack.glb", 1.6, -3.8, 24.0, 0.2)
 	# gölet: kano, nilüfer, kıyı taşları
 	_prop(root, "canoe.glb", 1.8, POND_X - POND_R + 0.4, POND_Z + 1.0, 1.2, false)
+	_build_pier(root)
 	for i in 10:
 		var a := r.randf() * TAU
+		if absf(wrapf(a - PI / 2.0, -PI, PI)) < 0.4:
+			continue   # iskelenin yeri
 		_prop(root, "rock_smallFlatA.glb", r.randf_range(1.0, 1.6), POND_X + cos(a) * (POND_R + 0.6), POND_Z + sin(a) * (POND_R + 0.6), r.randf() * TAU, false)
 	for i in 5:
 		var a := r.randf() * TAU
@@ -1557,7 +1573,7 @@ func _build_grass_chunk(pc: Vector2i) -> void:
 			var skip: bool = t != null and not (t.kind == "decor" and (t.type == "fence" or t.type == "gate" or t.type == "lantern"))
 			# boş arazide çim yalnızca öbek öbek; aralarda kısa çimen (zemin) kalır
 			var patch := grass_noise.get_noise_2d(x, z) if wild else 1.0
-			var cnt := 2 if not wild else (2 if patch > 0.25 else (1 if patch > 0.05 else 0))
+			var cnt := 0 if wild else 2   # çim yalnızca çiftlik arazisinde; doğada tek tük tutam yok
 			for k in cnt:
 				var ox := rng.randf_range(0.12, 0.88)
 				var oz := rng.randf_range(0.12, 0.88)
@@ -2315,6 +2331,9 @@ func _click_tile(hv: Vector2i, at: Vector2) -> void:
 		return
 	if he != null and he.kind == "building" and he.type == "oven" and tool != "remove" and tool != "build" and tool != "move":
 		_open_oven()
+		return
+	if he != null and he.kind == "building" and he.type == "mill" and tool != "remove" and tool != "build" and tool != "move":
+		_open_mill()
 		return
 	if _resolve(tool, _current_arg(), hv.x, hv.y) != null:
 		_enqueue(hv)
@@ -3307,7 +3326,12 @@ func _update_farmer(dt: float) -> void:
 			if step.length() > rem.length():
 				step = rem
 		var np := farmer.position + step
-		if _blocked(np) and not _blocked(farmer.position):
+		if _blocked(farmer.position):
+			# binanın içine düşmüşse serbest gezmesin: yalnızca en yakın boş kareye doğru çıkabilir
+			var out := _nearest_free(farmer.position)
+			if _blocked(np) and Vector2(np.x - out.x, np.z - out.z).length() >= Vector2(farmer.position.x - out.x, farmer.position.z - out.z).length():
+				np = farmer.position + (Vector3(out.x - farmer.position.x, 0, out.z - farmer.position.z).normalized() * FSPEED * dt)
+		elif _blocked(np):
 			# bina: eksen boyunca kaymayı dene
 			if not _blocked(Vector3(np.x, 0, farmer.position.z)):
 				np = Vector3(np.x, 0, farmer.position.z)
@@ -3532,9 +3556,11 @@ func _player_fence(x: int, z: int) -> bool:
 	return t != null and (t.get("type", "") == "fence" or t.get("type", "") == "gate")
 
 func _walkable(x: int, z: int) -> bool:
+	if Town.blocks.has(Vector2i(x, z)):   # köy yapıları: başlangıç bölgesinin sınırını aşanlar da
+		return false
 	if x < -WALK_LIM or x >= WALK_LIM or z < -WALK_LIM or z >= WALK_LIM:
 		return World.walkable(x, z)   # başlangıç bölgesinin dışı: göl, ağaç, kaya
-	if frame_block.has(Vector2i(x, z)) or Town.blocks.has(Vector2i(x, z)):
+	if frame_block.has(Vector2i(x, z)):
 		return false
 	if absf(x + 0.5 - STALL.x) < 1.3 and absf(z + 0.5 - STALL.z) < 1.3:   # balıkçı tezgâhı
 		return false
@@ -3554,6 +3580,26 @@ func _walkable(x: int, z: int) -> bool:
 
 func _blocked(p: Vector3) -> bool:
 	return not _walkable(floori(p.x), floori(p.z))
+
+## Engelli bir noktaya en yakın yürünebilir karenin ortası (yoksa noktanın kendisi).
+func _nearest_free(p: Vector3) -> Vector3:
+	var cx := floori(p.x)
+	var cz := floori(p.z)
+	for rad in range(1, 12):
+		var best := Vector3.INF
+		var bd := INF
+		for dx in range(-rad, rad + 1):
+			for dz in range(-rad, rad + 1):
+				if maxi(absi(dx), absi(dz)) != rad or not _walkable(cx + dx, cz + dz):
+					continue
+				var c := Vector3(cx + dx + 0.5, 0, cz + dz + 0.5)
+				var d := Vector2(c.x - p.x, c.z - p.z).length()
+				if d < bd:
+					bd = d
+					best = c
+		if bd < INF:
+			return best
+	return p
 
 static func _rect_dist(p: Vector2, r: Rect2) -> float:
 	var dx := maxf(maxf(r.position.x - p.x, 0.0), p.x - r.end.x)
@@ -4465,9 +4511,12 @@ func _update_gates(dt: float) -> void:
 
 func _animate_world(dt: float) -> void:
 	clock_t += dt
-	var blades: Node3D = windmill.get_meta("blades")
 	mill_spin = move_toward(mill_spin, 0.0, dt * 1.5)
-	blades.rotation.z += dt * (0.8 + mill_spin)
+	for e in entities:   # oyuncunun kurduğu değirmenlerin kanatları
+		if e.kind == "building" and e.type == "mill" and is_instance_valid(e.group):
+			for c in e.group.get_children():
+				if c.has_meta("blades"):
+					c.get_meta("blades").rotation.z += dt * (0.8 + mill_spin)
 	for c in clouds:   # bulutlar kameranın çevresinde döner (dünya sonsuz)
 		c.position.x += dt * 0.6
 		if c.position.x - cam_target.x > 110.0:
@@ -6758,7 +6807,7 @@ func _state_dict() -> Dictionary:
 	for e in entities:
 		ents.append(_ent_dict(e))
 	return {"v": 1, "fv": SAVE_VER, "bv": 1, "sv": 2, "lv": 2, "story": story_step, "sh": story_have, "land": _land_list(), "fs": free_seeds, "fg": fishgear, "vill": vill, "town": town_q, "seed": world_seed, "upg": upg, "bag": bag, "ev": ev, "tro": trophies, "name": farm_name, "gems": gems, "quests": quests, "qskip": quest_skip_at, "flv": flv, "season": season, "season_t": season_t, "year": year, "weather": weather, "weather_t": weather_t, "medals": medals, "res": res, "order": order, "coins": coins, "xp": xp, "level": level, "day_time": day_time, "day": day, "sel": sel, "muted": muted,
-		"saved_at": Time.get_unix_time_from_system(), "ents": ents, "fx": farmer.position.x, "fz": farmer.position.z}
+		"mill": 1, "saved_at": Time.get_unix_time_from_system(), "ents": ents, "fx": farmer.position.x, "fz": farmer.position.z}
 
 func _ent_dict(e: Dictionary) -> Dictionary:
 		var s := {"k": e.kind, "x": e.x, "z": e.z, "r": e.rot}
@@ -6864,6 +6913,10 @@ func _load_dict(data, offline: bool) -> bool:
 			if ug.has(u.id):
 				upg[u.id] = clampi(int(ug[u.id]), 0, UPG_MAX)
 	_load_bag(data.get("bag", {}))
+	if not data.has("mill") and int(data.get("level", 1)) >= MILL_LEVEL:
+		# v0.25: hazır değirmen kalktı; eski kariyerlere bir değirmen çantada hediye
+		bag["build:mill"] = int(bag.get("build:mill", 0)) + 1
+		call_deferred("_toast", "🌬️ Değirmen artık senin! 🎒 Çantadan istediğin yere kur.", "level")
 	_load_vill(data.get("vill", {}))
 	_load_town(data.get("town", {}))
 	_set_world_seed(int(data.get("seed", 1)))   # eski kayıtlar: 1 numaralı dünya
@@ -7451,32 +7504,62 @@ func _in_lake(p: Vector3) -> bool:
 func _near_stall(p: Vector3) -> bool:
 	return Vector2(p.x - STALL.x, p.z - STALL.z).length() < 1.7
 
-## Gölün kıyısındaki balıkçı tezgâhı.
+## Balıkçı Rıza'nın pazar tezgâhına balık kasası, oltalar ve "Olta · Yem" tabelası (tezgâha tıkla: dükkân).
 func _build_stall() -> void:
+	var dir := Vector3(STALL.x - MARKET.x, 0, STALL.z - MARKET.z).normalized()
 	var g := Models.node(STALL.x, height_at(STALL.x, STALL.z), STALL.z)
-	g.rotation.y = -PI / 2.0   # yüzü çiftliğe (batıya)
-	for x in [-1.0, 1.0]:
-		for z in [-0.55, 0.55]:
-			g.add_child(Models.box(0.12, 2.1, 0.12, "#8d5f3a", x, 1.05, z))
-	g.add_child(Models.box(2.3, 0.8, 0.9, "#c79a6a", 0, 0.4, 0.15))
-	g.add_child(Models.box(2.4, 0.08, 1.0, "#a0703f", 0, 0.82, 0.15))
-	for i in 6:   # çizgili tente
-		g.add_child(Models.box(0.4, 0.07, 1.5, "#e57373" if i % 2 == 0 else "#fff3e0", -1.0 + i * 0.4, 2.15, 0.05))
-	g.add_child(Models.box(1.0, 0.25, 0.5, "#7a5030", 0.6, 0.98, 0.15))   # balık kasası
+	g.rotation.y = atan2(-dir.x, -dir.z)
+	g.add_child(Models.box(0.8, 0.2, 0.42, "#7a5030", 0.5, 0.86, -0.25))   # balık kasası
 	for i in 3:
-		g.add_child(Models.ball(0.12, "#90caf9", 0.35 + i * 0.25, 1.12, 0.15))
-	g.add_child(Models.cyl(0.03, 0.03, 1.4, 6, "#5d4037", -0.85, 1.4, 0.45))   # dayalı olta
+		g.add_child(Models.ball(0.09, "#90caf9", 0.28 + i * 0.22, 0.99, -0.25))
+	for k in 2:   # tezgâha dayalı oltalar
+		var rod := Models.cyl(0.022, 0.022, 1.7, 6, "#5d4037", -1.12 + k * 0.12, 0.85, 0.35)
+		rod.rotation.z = 0.12
+		g.add_child(rod)
 	var l := Label3D.new()
 	l.font = font
-	l.text = "🎣 BALIKÇI"
-	l.font_size = 72
+	l.text = "🎣 Olta · Yem"
+	l.font_size = 40
 	l.pixel_size = 0.006
-	l.outline_size = 10
-	l.outline_modulate = Color(0.2, 0.12, 0.05, 0.8)
+	l.outline_size = 8
+	l.outline_modulate = Color(0, 0, 0, 0.6)
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	l.position = Vector3(0, 2.7, 0)
+	l.position = Vector3(0, 2.5, 0)
 	g.add_child(l)
 	add_child(g)
+
+## Çiftlik kapısından kasabaya taş döşeli yol (zemin renginden yapılınca kenarları testere dişi oluyordu).
+func _build_farm_road() -> void:
+	var root := Node3D.new()
+	add_child(root)
+	var z := 12.7
+	var i := 0
+	while z < 36.4:
+		var c := "#cdc2ab" if i % 2 == 0 else "#c3b69c"
+		var slab := Models.box(2.3, 0.08, 1.15, c, 0.0, height_at(0.0, z + 0.6) + 0.03, z + 0.6)
+		slab.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(slab)
+		for sx in [-1.0, 1.0]:   # kenar taşları
+			var kb := Models.box(0.18, 0.12, 1.2, "#a99c86", sx * 1.24, height_at(sx * 1.24, z + 0.6) + 0.04, z + 0.6)
+			kb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			root.add_child(kb)
+		z += 1.25
+		i += 1
+
+## Gölün güneyine küçük ahşap iskele.
+func _build_pier(root: Node3D) -> void:
+	var z0 := POND_Z + POND_R + 1.0
+	var z1 := POND_Z + POND_R - 2.2
+	var len := z0 - z1
+	var zc := (z0 + z1) / 2.0
+	root.add_child(Models.box(1.3, 0.08, len, "#a47148", POND_X, 0.14, zc))
+	var k := 0.0
+	while k < len:   # tahta araları
+		root.add_child(Models.box(1.32, 0.085, 0.04, "#7a5030", POND_X, 0.141, z1 + k))
+		k += 0.32
+	for zz in [z1 + 0.15, zc, z0 - 0.15]:
+		for sx in [-0.6, 0.6]:
+			root.add_child(Models.box(0.12, 0.9, 0.12, "#6d4c41", POND_X + sx, -0.3, zz))
 
 func _fish_def(id: String) -> Dictionary:
 	for f in FISH:
@@ -7564,10 +7647,10 @@ func _fish_reward(id: String, w: float) -> void:
 ## Göle tıklandı: kıyıya yürü, sonra oltayı at.
 func _start_fishing(p: Vector3) -> void:
 	if int(fishgear.rod) <= 0:
-		_toast("🎣 Oltan yok. Gölün kıyısındaki 🎣 Balıkçı tezgâhından al.", "hint")
+		_toast("🎣 Oltan yok. Kasaba Pazarı'nda Balıkçı Rıza'nın tezgâhından al.", "hint")
 		return
 	if int(fishgear.bait) <= 0 and int(fishgear.bait2) <= 0:
-		_toast("🪱 Yemin bitti. 🎣 Balıkçı tezgâhından yem al.", "hint")
+		_toast("🪱 Yemin bitti. Pazarda Balıkçı Rıza'nın tezgâhından yem al.", "hint")
 		return
 	_fish_end(false)
 	var c := Vector3(POND_X, 0, POND_Z)
@@ -8618,8 +8701,15 @@ func _draw_bake() -> void:
 	bake_therm.draw_circle(Vector2(x0 + w / 2.0, y0 + hh + 10), 14.0, col)
 
 # ============================================================ değirmen
+## Oyuncunun kurduğu bir değirmenin yanında mı (3×3 alan + 0.8 m)?
 func _near_mill(p: Vector3) -> bool:
-	return Vector2(p.x - MILL_POS.x, p.z - MILL_POS.z).length() < 2.8
+	return _mill_at(p) != null
+
+func _mill_at(p: Vector3):
+	for e in entities:
+		if e.kind == "building" and e.type == "mill" and _rect_dist(Vector2(p.x, p.z), Rect2(e.x, e.z, e.w, e.d)) < 0.8:
+			return e
+	return null
 
 func _open_mill() -> void:
 	vill_open = ""
@@ -9103,7 +9193,8 @@ func _mill_finish(good: int, perfect: int) -> bool:
 		return false
 	res["cereal"] = int(res.get("cereal", 0)) - MILL_IN
 	res["flour"] = int(res.get("flour", 0)) + good
-	var p := Vector3(MILL_POS.x, 1.5, MILL_POS.z)
+	var me = _mill_at(farmer.position)
+	var p := Vector3(me.x + me.w / 2.0, 1.5, me.z + me.d / 2.0) if me != null else farmer.position
 	_gain(0, good * 2 + perfect * 2, farmer.position, "🥖")
 	if good == MILL_ROUNDS and perfect == MILL_ROUNDS:
 		_toast("🌬️ Kusursuz öğütme! +%d 🥖 Un" % good, "level")
@@ -9709,6 +9800,14 @@ func _selftest_town(fails: Array) -> void:
 	if not _walkable(0, 70) or not _walkable(20, 56): fails.append("köy yolu kapalı")
 	if Town.available():
 		if Town.blocks.is_empty() or _walkable(18, 48): fails.append("köy evleri engel değil")
+		var open_n := 0
+		for c in Town.solid:
+			if _walkable(c.x, c.y):
+				open_n += 1
+		if Town.solid.is_empty() or open_n > 0: fails.append("binada yürünür kare: %d" % open_n)
+		var sc: Vector2i = Town.solid.keys()[Town.solid.size() / 2]
+		var nf := _nearest_free(Vector3(sc.x + 0.5, 0, sc.y + 0.5))
+		if not _walkable(floori(nf.x), floori(nf.z)): fails.append("sıkışan çiftçi dışarı itilmez")
 		if Town.movers.size() > 0:
 			var mv: Dictionary = Town.movers[0]
 			var s0: float = mv.s
@@ -9811,7 +9910,22 @@ func _selftest_mill(fails: Array) -> void:
 	var keep_res := res.duplicate()
 	if _mill_judge(1.0, 1.0, 0.4, 0.1) != 2 or _mill_judge(1.3, 1.0, 0.4, 0.1) != 1 or _mill_judge(2.0, 1.0, 0.4, 0.1) != 0: fails.append("değirmen hakemi")
 	if _mill_judge(0.05, TAU - 0.05, 0.4, 0.15) != 2: fails.append("değirmen açı sarması")
-	if not _near_mill(MILL_POS) or _near_mill(Vector3.ZERO): fails.append("değirmen algılama")
+	var keep_lv0 := level
+	var keep_c0 := coins
+	level = maxi(level, MILL_LEVEL)
+	coins = 10000
+	var msp := _free_spot(3, 3)
+	if msp.x == 999 or not _perform({"x": msp.x, "z": msp.y, "tool": "build", "arg": "mill"}):
+		fails.append("değirmen kurma")
+	elif not _near_mill(Vector3(msp.x + 1.5, 0, msp.y + 1.5)) or _near_mill(Vector3(msp.x + 9.0, 0, msp.y + 9.0)):
+		fails.append("değirmen algılama")
+	elif _walkable(msp.x + 1, msp.y + 1):
+		fails.append("değirmen engel değil")
+	var mte = tiles.get(key(msp.x, msp.y))
+	if mte != null and mte.type == "mill":
+		_remove_entity(mte)
+	level = keep_lv0
+	coins = keep_c0
 	res = {"cereal": 4}
 	if _mill_start(): fails.append("tahılsız öğütme")
 	res = {"cereal": 10}

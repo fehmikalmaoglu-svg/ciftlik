@@ -1,5 +1,20 @@
 # Çiftliğim 3D — Sürüm Notları
 
+## v0.25.0 · Erken Erişim
+- 🏔️ **Haritadaki sırt ve su şeridi giderildi**: başlangıç bölgesinin kenarında (±100 m) dümdüz bir sırt, yanında da uzun mavi bir su şeridi görünüyordu. Neden: kariyerin dünyası farklı bir tohumla üretildiğinde bölgenin kenarı yanlış dünyaya göre çiziliyordu. Artık zemin dünyaya göre yeniden kuruluyor, kenar dikişsiz.
+- 🗺️ **Parsel kenarları yumuşadı**: aldığın parsel çevresine 16 metrelik, hafif kıvrımlı bir geçişle bağlanıyor. Dik duvar ve göl kenarında dümdüz kıyı kalmıyor.
+- 🧱 **Binaların içinden geçilmiyor**:
+  - Kasabadaki ev ve ahırların engel alanı artık modelin tamamını kaplıyor.
+  - Başlangıç bölgesinin sınırını aşan köy yapıları da engel.
+  - Bir şekilde binanın içine düşersen serbestçe gezemiyor, en yakın boş yere çıkıyorsun.
+- 🌳 **Ağaçlar düzeldi**:
+  - Binalara değen ağaç ve eşyalar artık konmuyor; çatıdan ağaç çıkmıyor.
+  - Sarkık ve tuhaf dallı ağaç modelleri kaldırıldı (kasabadaki 4 model ve doğadaki huş). Meydanın ortasında artık düzgün bir ağaç var.
+- 🌿 **Seyrek çimler kaldırıldı**: doğadaki tek tük çim tutamları tamamen gitti. Çim yalnızca kendi çiftlik arazinde var.
+- 🌬️ **Değirmeni sen kuruyorsun**: hazır değirmen kalktı. 🏗️ Yapı menüsünden kur (seviye 2, 300 🪙, 3×3). Tıklayınca öğütme penceresi açılır, taşıyabilirsin. Eski kariyerlere bir değirmen 🎒 çantada hediye.
+- 🎣 **Olta ve yem pazardan**: göl kıyısındaki balıkçı tezgâhı kalktı. Olta ve yemi Kasaba Pazarı'nda Balıkçı Rıza'nın tezgâhından (🎣 Olta · Yem) alırsın. Gölün kıyısına küçük bir ahşap iskele kondu.
+- 🪨 **Taş yol**: çiftlik kapısından kasabaya giden testere dişli kum yol yerine düzgün taş döşeme yol. Göl çevresindeki dişli kum halka da gitti.
+
 ## v0.24.0 · Erken Erişim
 - 🌳 **Ağaçlar düzgün yükleniyor**:
   - Gerçek ağaç modelleri artık çevrende daha geniş bir alanda (5×5 karo) kuruluyor.

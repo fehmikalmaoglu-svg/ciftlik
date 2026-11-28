@@ -22,25 +22,21 @@ const CZ := "res://assets/cozy/"
 ## Biyom başına doğa: [dosya, ağırlık, boy_min, boy_max, tür]. Tür: 0 süs, 1 yuvarlak ağaç,
 ## 2 çam, 3 engel (kaya/kütük), 4 karlı çam. Ağaç ve engeller bulunduğu hücreyi kapatır.
 const FLORA := [
-	[[CZ + "Nat_01_OakRound.glb", 4, 4.0, 6.5, 1], [CZ + "Nat_03_Birch.glb", 2, 4.5, 7.0, 1], [MK + "CommonTree_3.gltf", 2, 4.5, 7.0, 1],
+	[[CZ + "Nat_01_OakRound.glb", 4, 4.0, 6.5, 1], [CZ + "Nat_01_OakRound.glb", 2, 4.5, 7.0, 1], [MK + "CommonTree_3.gltf", 2, 4.5, 7.0, 1],
 		[MK + "CommonTree_5.gltf", 2, 4.5, 7.5, 1], [MK + "Bush_Common.gltf", 6, 0.8, 1.4, 0], [MK + "Bush_Common_Flowers.gltf", 4, 0.8, 1.3, 0],
 		[MK + "Flower_3_Group.gltf", 8, 0.35, 0.6, 0], [MK + "Flower_4_Single.gltf", 8, 0.35, 0.6, 0], [CZ + "Nat_30_Daisy.glb", 6, 0.3, 0.5, 0],
-		[MK + "Grass_Common_Short.gltf", 22, 0.3, 0.5, 0], [MK + "Grass_Wispy_Tall.gltf", 10, 0.5, 0.8, 0],
 		[MK + "Rock_Medium_1.gltf", 2, 0.7, 1.3, 3], [MK + "Pebble_Round_1.gltf", 3, 0.2, 0.4, 0]],
-	[[CZ + "Nat_03_Birch.glb", 10, 5.0, 8.0, 1], [CZ + "Nat_01_OakRound.glb", 8, 4.5, 7.5, 1], [MK + "Pine_5.gltf", 8, 6.0, 10.0, 2],
+	[[MK + "CommonTree_1.gltf", 10, 5.0, 8.0, 1], [CZ + "Nat_01_OakRound.glb", 8, 4.5, 7.5, 1], [MK + "Pine_5.gltf", 8, 6.0, 10.0, 2],
 		[MK + "CommonTree_5.gltf", 4, 5.0, 9.0, 1], [MK + "Pine_4.gltf", 3, 6.0, 10.0, 2], [MK + "CommonTree_3.gltf", 3, 5.0, 8.5, 1],
 		[MK + "Fern_1.gltf", 12, 0.7, 1.1, 0], [MK + "Mushroom_Common.gltf", 5, 0.25, 0.45, 0], [CZ + "Nat_42_MushroomGroup.glb", 3, 0.3, 0.5, 0],
-		[CZ + "Nat_47_LogLying.glb", 2, 0.5, 0.7, 3], [CZ + "Nat_50_StumpRoots.glb", 2, 0.5, 0.8, 3], [MK + "Grass_Common_Tall.gltf", 12, 0.4, 0.7, 0],
-		[MK + "Bush_Common.gltf", 6, 0.9, 1.5, 0]],
-	[[CZ + "Nat_03_Birch.glb", 2, 4.5, 7.0, 1], [CZ + "Nat_10_CherryBlossom.glb", 3, 4.0, 6.0, 1], [MK + "Grass_Wispy_Tall.gltf", 20, 0.6, 1.0, 0],
-		[CZ + "Nat_37_TallGrass.glb", 10, 0.6, 1.0, 0], [MK + "Flower_3_Single.gltf", 10, 0.3, 0.5, 0], [MK + "Flower_4_Single.gltf", 10, 0.3, 0.5, 0],
-		[MK + "Bush_Common_Flowers.gltf", 5, 0.8, 1.3, 0], [MK + "Clover_1.gltf", 10, 0.15, 0.3, 0], [MK + "Pebble_Round_3.gltf", 4, 0.2, 0.4, 0]],
-	[[CZ + "Nat_33_Sunflower.glb", 10, 1.3, 1.9, 0], [MK + "Grass_Wispy_Short.gltf", 20, 0.3, 0.5, 0], [MK + "Grass_Wispy_Tall.gltf", 15, 0.5, 0.8, 0],
-		[CZ + "Nat_37_TallGrass.glb", 10, 0.5, 0.9, 0], [MK + "Flower_3_Single.gltf", 8, 0.3, 0.5, 0], [CZ + "Nat_01_OakRound.glb", 3, 3.5, 5.5, 1],
+		[CZ + "Nat_47_LogLying.glb", 2, 0.5, 0.7, 3], [CZ + "Nat_50_StumpRoots.glb", 2, 0.5, 0.8, 3], [MK + "Bush_Common.gltf", 6, 0.9, 1.5, 0]],
+	[[CZ + "Nat_01_OakRound.glb", 2, 4.5, 7.0, 1], [CZ + "Nat_10_CherryBlossom.glb", 3, 4.0, 6.0, 1], [MK + "Flower_3_Single.gltf", 10, 0.3, 0.5, 0], [MK + "Flower_4_Single.gltf", 10, 0.3, 0.5, 0],
+		[MK + "Bush_Common_Flowers.gltf", 5, 0.8, 1.3, 0], [MK + "Pebble_Round_3.gltf", 4, 0.2, 0.4, 0]],
+	[[CZ + "Nat_33_Sunflower.glb", 10, 1.3, 1.9, 0], [MK + "Flower_3_Single.gltf", 8, 0.3, 0.5, 0], [CZ + "Nat_01_OakRound.glb", 3, 3.5, 5.5, 1],
 		[MK + "Pebble_Round_1.gltf", 3, 0.3, 0.6, 0], [MK + "Plant_7.gltf", 5, 0.4, 0.7, 0]],
 	[[MK + "Pine_5.gltf", 10, 6.0, 10.0, 2], [MK + "Pine_4.gltf", 4, 6.0, 10.0, 2], [MK + "Rock_Medium_2.gltf", 3, 0.8, 1.8, 3],
 		[MK + "Rock_Medium_3.gltf", 3, 0.8, 1.8, 3], [CZ + "Nat_22_RockLarge.glb", 1.5, 1.2, 2.4, 3], [CZ + "Nat_24_RockTall.glb", 1, 1.6, 3.0, 3],
-		[CZ + "Nat_32_Lavender.glb", 10, 0.4, 0.7, 0], [MK + "Grass_Common_Short.gltf", 20, 0.3, 0.5, 0], [MK + "Fern_1.gltf", 4, 0.6, 1.0, 0],
+		[CZ + "Nat_32_Lavender.glb", 10, 0.4, 0.7, 0], [MK + "Fern_1.gltf", 4, 0.6, 1.0, 0],
 		[CZ + "Nat_28_RockMossy.glb", 3, 0.6, 1.2, 3]],
 	[[CZ + "Nat_07_Spruce.glb", 12, 5.0, 9.0, 4], [MK + "Pine_5.gltf", 4, 5.0, 8.0, 4],
 		[CZ + "Win_44_SnowPileC.glb", 6, 0.4, 0.8, 0], [MK + "Rock_Medium_1.gltf", 3, 0.6, 1.4, 3], [CZ + "Win_29_Snowman.glb", 0.15, 1.3, 1.6, 3],
@@ -106,32 +102,48 @@ static func set_land(land: Dictionary) -> void:
 
 ## Bir alanın karolarını hemen yeniden kurar (parsel alındı: düzleşme ve doğa temizliği).
 static func refresh(rect: Rect2) -> void:
-	var r := rect.grow(6.0)
+	var r := rect.grow(FLAT_BLEND + 6.0)
 	for k in tiles.keys():
 		var t: Dictionary = tiles[k]
 		if Rect2(k.x * TILE, k.y * TILE, TILE, TILE).intersects(r):
 			_apply(_job(k, t.lod, seed, _n))
 
 ## (düzleşme payı, hedef yükseklik): yakın parsellerin seviyeleri uzaklığa göre harmanlanır.
-static func _flat_f(x: float, z: float, fl: Dictionary) -> Vector2:
+const FLAT_BLEND := 16.0   # parsel düzlüğünden doğal araziye geçiş (m); dar olunca dik duvar ve düz göl kıyısı oluşuyordu
+
+static func _flat_f(x: float, z: float, fl: Dictionary, nz: Dictionary) -> Vector2:
 	var px := floori((x - PARCEL_O) / PARCEL_S)
 	var pz := floori((z - PARCEL_O) / PARCEL_S)
+	var wob: float = nz.h.get_noise_2d(x * 3.1 + 40.0, z * 3.1) * 4.0   # kenar dümdüz olmasın
 	var best := 0.0
 	var ws := 0.0
 	var ls := 0.0
-	for dz in 3:
-		for dx in 3:
-			var pc := Vector2i(px + dx - 1, pz + dz - 1)
+	var wn := 0.0   # dar çekirdek: komşu parsellerin seviyeleri eskisi gibi kenarda harmanlanır
+	var ln := 0.0
+	if fl.is_empty():
+		return Vector2.ZERO
+	const K := 3   # 16 m geçiş + kıvrım: 3 parsel öteye kadar bak
+	for dz in range(-K, K + 1):
+		for dx in range(-K, K + 1):
+			var pc := Vector2i(px + dx, pz + dz)
 			if fl.has(pc):
 				var x0 := PARCEL_O + pc.x * PARCEL_S
 				var z0 := PARCEL_O + pc.y * PARCEL_S
 				var d := Vector2(maxf(maxf(x0 - x, x - x0 - PARCEL_S), 0.0), maxf(maxf(z0 - z, z - z0 - PARCEL_S), 0.0)).length()
-				var wt := 1.0 - smoothstep(0.0, 5.0, d)
+				var wt := 1.0 - smoothstep(0.0, FLAT_BLEND, maxf(0.0, d + wob * smoothstep(0.0, 4.0, d)))
 				if wt > 0.0:
 					best = maxf(best, wt)
 					ws += wt
 					ls += wt * float(fl[pc])
-	return Vector2(best, ls / ws if ws > 0.0 else 0.0)
+					var w5 := 1.0 - smoothstep(0.0, 5.0, d)
+					wn += w5
+					ln += w5 * float(fl[pc])
+	if ws <= 0.0:
+		return Vector2.ZERO
+	var lv := ls / ws
+	if wn > 0.0:
+		lv = lerpf(lv, ln / wn, clampf(wn, 0.0, 1.0))
+	return Vector2(best, lv)
 
 static func setup(g: Node3D, s: int, gmat: Material, wmat: Material) -> void:
 	ground_mat = gmat
@@ -273,7 +285,7 @@ static func h_w(x: float, z: float, w: Array, nz: Dictionary) -> float:
 		y = lerpf(y, -1.4, smoothstep(thr, thr + 0.12, l) * away)
 	var fl: Dictionary = nz.get("flat", {})
 	if not fl.is_empty():
-		var ff := _flat_f(x, z, fl)
+		var ff := _flat_f(x, z, fl, nz)
 		if ff.x > 0.0:
 			y = lerpf(y, ff.y, ff.x)
 	# köy düzlüğü çekirdeğin sınırını aşar (kuzey ucu): dış karolar da aynı düzlüğe insin, dikiş kalmasın
@@ -424,7 +436,9 @@ static func _job(k: Vector2i, lod: int, sd: int, nz: Dictionary) -> Dictionary:
 	var r := {"k": k, "lod": lod, "seed": sd, "low": 999.0}
 	var inside := x0 >= -CORE and x0 + TILE <= CORE and z0 >= -CORE and z0 + TILE <= CORE
 	if not inside:
-		_job_ground(r, x0, z0, SEGS[lod], lat, nz)
+		# başlangıç bölgesine değen karo hep ince örgü: kaba örgünün kenarı elle yapılmış zeminle örtüşmez (yarık, duvar)
+		var touch := x0 <= CORE and x0 + TILE >= -CORE and z0 <= CORE and z0 + TILE >= -CORE
+		_job_ground(r, x0, z0, SEGS[0] if touch else SEGS[lod], lat, nz)
 	_job_scatter(r, k, lod, sd, lat, nz)
 	if lod <= 1:
 		r.walk = _walk_grid(x0, z0, lat, nz)

@@ -22,11 +22,12 @@ const ASPHALT := "#8d8782"
 const WALK_COL := "#d9cbab"
 const HOUSES := ["house_01", "house_02", "house_05", "house_06", "house_07", "house_11", "house_12", "house_13",
 	"house_03", "house_04", "house_08", "house_09", "house_10", "house_14", "house_15", "house_16"]
-const TREES := ["tree_01", "tree_02", "tree_03", "tree_05", "tree_06", "tree_07", "tree_10"]
+const TREES := ["tree_01", "tree_06", "tree_08", "tree_09"]   # sarkık/çok katlı dallılar (02, 03, 07, 10) çıkarıldı
 ## Modelin ön yüzünün yerel yönü için ek dönüş (ön yüz +z kabul edilir).
 const FRONT := {"house": 0.0, "farmbuilding": 0.0, "farmstractures": 0.0}
 
 static var blocks := {}        # Vector2i → true: yürünemeyen kareler
+static var solid := {}         # Vector2i → true: büyük yapıların (ev, ahır) kapladığı kareler
 static var movers := []        # tur atan arabalar: {node, pts, len, s, speed, v}
 static var _vmats := {}
 static var walkers := []       # yürüyen köylüler: {node, ap, pts, len, loop, s, dir, speed, pause}
@@ -174,7 +175,7 @@ static var _meshes := {}
 static func mask(x: float, z: float) -> float:
 	var dx := maxf(maxf(RECT.position.x - x, x - RECT.end.x), 0.0)
 	var dz := maxf(maxf(RECT.position.y - z, z - RECT.end.y), 0.0)
-	return 1.0 - smoothstep(0.0, 8.0, Vector2(dx, dz).length())
+	return 1.0 - smoothstep(0.0, 14.0, Vector2(dx, dz).length())
 
 static func on_road(x: float, z: float) -> bool:
 	if z > 36.0 and z < RECT.end.y and absf(x) < 3.6:
@@ -242,10 +243,13 @@ static func _put(g: Node, root: Node3D, file: String, x: float, z: float, face: 
 		tr.position = Vector3(ab.get_center().x, h / 2.0, ab.get_center().z)
 		tr.visibility_range_end = vis
 		mi.add_child(tr)
-	if block:
+	if block and file.begins_with("tree_"):
+		blocks[Vector2i(floori(x), floori(z))] = true   # ağaçta yalnızca gövde
+	elif block:
 		var a := m.get_aabb()
-		var hx := a.size.x * s / 2.0 - 0.35
-		var hz := a.size.z * s / 2.0 - 0.35
+		var big := a.size.x * s > 3.0 or a.size.z * s > 3.0
+		var hx := a.size.x * s / 2.0 + (0.2 if big else -0.35)
+		var hz := a.size.z * s / 2.0 + (0.2 if big else -0.35)
 		var cx := (a.position.x + a.size.x / 2.0) * s
 		var cz := (a.position.z + a.size.z / 2.0) * s
 		var r := Vector2(hx, hz).length() + absf(cx) + absf(cz) + 1.0
@@ -255,6 +259,8 @@ static func _put(g: Node, root: Node3D, file: String, x: float, z: float, face: 
 				var lp := inv * Vector3(ix + 0.5 - x, 0, iz + 0.5 - z)
 				if absf(lp.x - cx) <= hx and absf(lp.z - cz) <= hz:
 					blocks[Vector2i(ix, iz)] = true
+					if big:
+						solid[Vector2i(ix, iz)] = true
 	return mi
 
 static func _vm(key: String, col: Color, metal := 0.0) -> StandardMaterial3D:
@@ -715,8 +721,18 @@ static func _yaw(dx: float, dz: float) -> float:
 	return atan2(dx, dz)
 
 ## Köyü kurar; gece yanacak lambaların konumlarını döndürür ({x, z, type}).
+## (x, z) çevresinde `rad` metre içinde büyük yapı var mı?
+static func near_solid(x: float, z: float, rad: float) -> bool:
+	for ix in range(floori(x - rad), ceili(x + rad)):
+		for iz in range(floori(z - rad), ceili(z + rad)):
+			if solid.has(Vector2i(ix, iz)) and Vector2(ix + 0.5 - x, iz + 0.5 - z).length() <= rad + 0.71:
+				return true
+	return false
+
 static func build(g: Node) -> Array:
 	blocks.clear()
+	solid.clear()
+	var later := []   # ağaç ve eşyalar: bütün yapılar konduktan sonra, çakışmayanlar
 	var lamps := []
 	var root := Node3D.new()
 	root.name = "Town"
@@ -740,10 +756,10 @@ static func build(g: Node) -> Array:
 				var px: float = hx + (5.6 if (r.randf() < 0.5 and absf(hx) < 25.0) else -5.6 * signf(hx) if absf(hx) > 25.0 else -5.6)
 				for k in r.randi_range(1, 2):
 					var pf: String = side_props[r.randi() % side_props.size()]
-					_put(g, root, pf, px + r.randf_range(-0.6, 0.6), z + r.randf_range(-2.5, 2.5) - row * 1.0, r.randf() * TAU, 0.85, true, 110.0, false)
+					later.append([pf, px + r.randf_range(-0.6, 0.6), z + r.randf_range(-2.5, 2.5) - row * 1.0, r.randf() * TAU, 0.85, 110.0, false, 0.6])
 				# bahçe ağacı
 				var tf: String = TREES[r.randi() % TREES.size()]
-				_put(g, root, tf, hx + r.randf_range(-3.0, 3.0), z + row * 6.4, r.randf() * TAU, r.randf_range(0.75, 1.0), true, 140.0)
+				later.append([tf, hx + r.randf_range(-3.0, 3.0), z + row * 6.4, r.randf() * TAU, r.randf_range(0.75, 1.0), 140.0, true, 3.2])
 	# köy girişi: ana yolun iki yanında otoparklar (_roads içinde çizilir)
 	# köy uçlarında ahırlar, silolar, barakalar
 	for sx in [-1.0, 1.0]:
@@ -754,8 +770,11 @@ static func build(g: Node) -> Array:
 		_put(g, root, "farmstractures_1%d" % (1 if sx < 0 else 3), sx * 45.5, 66.5, _yaw(-sx, 0), _fit("farmstractures_11", 6.5))
 		_put(g, root, "farmstractures_0%d" % (2 if sx < 0 else 3), sx * 47.0, 74.0, _yaw(-sx, 0), _fit("farmstractures_02", 4.0))
 		_put(g, root, "car_0%d" % (7 if sx < 0 else 9), sx * 42.0, 58.6 if sx < 0 else 77.4, _yaw(1, 0), 0.9, true, 90.0)
+	for e in later:   # binaya değen ağaç/eşya konmaz (çatıdan ağaç çıkmasın)
+		if not near_solid(e[1], e[2], e[7]):
+			_put(g, root, e[0], e[1], e[2], e[3], e[4], true, e[5], e[6])
 	# meydan: ortada büyük ağaç, çevresinde banklar
-	_put(g, root, "tree_02", PLAZA.x, PLAZA.y, 0.3, 1.25)
+	_put(g, root, "tree_06", PLAZA.x, PLAZA.y, 0.3, 1.1)
 	for i in 4:
 		var a := PI / 4.0 + i * PI / 2.0
 		var bx := PLAZA.x + cos(a) * 3.6

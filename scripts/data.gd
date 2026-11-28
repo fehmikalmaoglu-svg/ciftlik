@@ -105,6 +105,7 @@ const BUILDINGS := {
 	"silo":  {"name": "Silo",        "icon": "🛢️", "cost": 150, "level": 2, "w": 2, "d": 2, "xp": 15, "info": "2×2. Ambara +100 yer açar."},
 	"oven": {"name": "Fırın", "icon": "🔥", "cost": 250, "level": 3, "w": 2, "d": 2, "xp": 25, "info": "2×2. Undan poğaça, balık ekmek ve meyveli turta pişirir. Tıkla: fırın penceresi."},
 	"stable": {"name": "Ahır", "icon": "🐮", "cost": 450, "level": 5, "w": 2, "d": 2, "xp": 30, "info": "2×2. Çevresindeki (4 kare) koyun, domuz ve inekler sıcak bir yuvaya kavuşur: mutlulukları yavaş düşer, hiç yarının altına inmez."},
+	"mill":  {"name": "Değirmen",    "icon": "🌬️", "cost": 300, "level": 2, "w": 3, "d": 3, "xp": 30, "info": "3×3. 6 tahılı una çevirir: tıkla, ibre yeşildeyken vur. Un, fırın tariflerinin temeli."},
 	"house": {"name": "Çiftlik Evi", "icon": "🏠", "cost": 300, "level": 2, "w": 4, "d": 4, "xp": 40, "info": "4×4. Çiftliğin yuvası: her sabah kapıda küçük bir hediye bırakılır."},
 	# Süs yapılar (ilkhom23 "Low Poly Farm Set 02" modelleri): işlevleri yok, çiftliği güzelleştirir.
 	"silo2":      {"name": "Yem Kulesi",   "icon": "🗼", "cost": 220,  "level": 3, "w": 1, "d": 1, "xp": 10, "info": "1×1 süs yapı: yüksek, kırmızı yem kulesi."},
